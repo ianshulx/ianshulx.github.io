@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Anshul Kumar — Python Developer | Generative AI &amp; Backend</title>
-<meta name="description" content="Anshul Kumar — Python Developer, Generative AI &amp; Backend Engineering. A locked resume database on a transparent HUD. Hire me to unlock full access.">
+<meta name="description" content="Anshul Kumar — Python Developer, Generative AI &amp; Backend Engineering. Projects, experience, skills and open-source work.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -53,11 +53,6 @@ body{
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
 }
-body:not(.unlocked){overflow-y:hidden;height:100vh;height:100dvh;}
-/* returning-visitor fast path — skips the lock screen instantly, no flash */
-html.skip-lock #lockOverlay{display:none !important;}
-html.skip-lock body{overflow-y:auto !important;height:auto !important;}
-html.skip-lock #content{filter:none !important;pointer-events:auto !important;user-select:auto !important;}
 h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;margin:0;letter-spacing:0.01em;}
 p{margin:0;}
 a{color:inherit;text-decoration:none;}
@@ -108,15 +103,13 @@ button{font-family:inherit;}
 @media (max-width:760px), (hover:none) and (pointer:coarse){
   .blob{display:none;}
   .grid-overlay{display:none;}
-  .glass,.glass-soft,.palette-backdrop,#lockOverlay,.modal-backdrop,.modal,.hud-toast,
+  .glass,.glass-soft,.palette-backdrop,
   .rb-inner,.mobile-menu{
     backdrop-filter:none !important;
     -webkit-backdrop-filter:none !important;
   }
   .glass{background:rgba(10,16,26,0.92);}
   .glass-soft{background:rgba(10,16,26,0.88);}
-  #lockOverlay{background:rgba(3,6,10,0.94);}
-  .modal{background:rgba(10,16,26,0.97);}
   *{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;}
 }
 
@@ -212,9 +205,7 @@ section{position:relative;z-index:1;padding:120px 0 40px;}
 }
 .nav-links a:hover{color:var(--text);background:rgba(130,224,255,0.06);}
 .nav-links a.active{color:var(--cyan);}
-body:not(.unlocked) .nav-links a{pointer-events:none;opacity:0.32;}
 .nav-links a .lk{width:9px;height:9px;display:inline-block;vertical-align:-1px;margin-right:4px;opacity:0.6;}
-body.unlocked .nav-links a .lk{display:none;}
 .nav-right{display:flex;align-items:center;gap:8px;flex:none;}
 .icon-btn{
   width:36px;height:36px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text-dim);
@@ -260,91 +251,6 @@ body.unlocked .nav-links a .lk{display:none;}
 }
 .mobile-menu a:last-child{border-bottom:none;}
 .mobile-menu a.active{color:var(--cyan);}
-body:not(.unlocked) .mobile-menu a{pointer-events:none;opacity:0.35;}
-
-/* ============================================================
-   LOCK OVERLAY
-============================================================ */
-#lockOverlay{
-  position:fixed;inset:0;z-index:400;
-  display:flex;align-items:center;justify-content:center;flex-direction:column;
-  background:radial-gradient(ellipse at 50% 35%, rgba(73,228,255,0.08), transparent 60%), rgba(3,6,10,0.74);
-  backdrop-filter:blur(16px) saturate(90%);-webkit-backdrop-filter:blur(16px) saturate(90%);
-  transition:opacity 1.1s ease, backdrop-filter 1.1s ease, -webkit-backdrop-filter 1.1s ease;
-  padding:24px;text-align:center;
-}
-#lockOverlay.dissolve{opacity:0;pointer-events:none;backdrop-filter:blur(0px);-webkit-backdrop-filter:blur(0px);}
-
-.lock-frame{position:relative;width:300px;height:300px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;}
-.ring{position:absolute;border-radius:50%;}
-.ring1{width:170px;height:170px;border:1px solid var(--border-bright);animation:spin 14s linear infinite;}
-.ring1::after{content:'';position:absolute;top:-3px;left:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:var(--cyan-2);box-shadow:0 0 10px 3px rgba(73,228,255,0.8);}
-.ring2{width:220px;height:220px;border:1px dashed rgba(91,141,255,0.4);animation:spinRev 22s linear infinite;}
-.ring3{width:280px;height:280px;border:1px dotted rgba(156,139,255,0.35);animation:spin 34s linear infinite;}
-.lock-frame.fast .ring1{animation-duration:1.4s;}
-.lock-frame.fast .ring2{animation-duration:2s;}
-.lock-frame.fast .ring3{animation-duration:2.6s;}
-@keyframes spin{to{transform:rotate(360deg);}}
-@keyframes spinRev{to{transform:rotate(-360deg);}}
-.lock-core{
-  position:relative;width:88px;height:88px;border-radius:50%;
-  background:rgba(9,20,36,0.55);border:1px solid var(--border-bright);
-  display:flex;align-items:center;justify-content:center;color:var(--cyan-2);
-  animation:pulseGlow 3s ease-in-out infinite;overflow:hidden;
-}
-.lock-core svg{width:32px;height:32px;transition:transform 0.6s cubic-bezier(.2,1.4,.4,1);}
-.lock-core.breaking svg{transform:rotate(-16deg) translateY(-3px) scale(1.05);}
-@keyframes pulseGlow{0%,100%{box-shadow:0 0 30px 0 rgba(73,228,255,0.25);}50%{box-shadow:0 0 60px 8px rgba(73,228,255,0.45);}}
-.scan-beam{
-  position:absolute;left:6px;right:6px;height:2px;top:0;
-  background:linear-gradient(90deg, transparent, var(--cyan-2), transparent);
-  animation:scanMove 2.6s linear infinite;
-}
-@media (max-width:380px){
-  .lock-frame{width:220px;height:220px;}
-  .ring1{width:130px;height:130px;}
-  .ring2{width:172px;height:172px;}
-  .ring3{width:210px;height:210px;}
-  .lock-core{width:70px;height:70px;}
-  .lock-core svg{width:26px;height:26px;}
-}
-@keyframes scanMove{0%{top:0%;opacity:0;}10%{opacity:1;}90%{opacity:1;}100%{top:100%;opacity:0;}}
-
-.lock-copy{max-width:480px;}
-.lock-eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:0.14em;color:var(--text-faint);margin-bottom:16px;display:flex;align-items:center;justify-content:center;gap:8px;}
-.lock-title{font-size:clamp(28px,4.6vw,42px);line-height:1.12;margin-bottom:14px;color:var(--text);}
-.lock-title span{color:var(--cyan-2);}
-.lock-sub{color:var(--text-dim);font-size:15px;margin-bottom:34px;font-style:italic;}
-.lock-hint{margin-top:20px;font-size:12px;color:var(--text-faint);font-family:var(--font-mono);letter-spacing:0.04em;}
-
-/* floating particles from lock */
-.spark{position:fixed;width:3px;height:3px;border-radius:50%;background:var(--cyan-2);pointer-events:none;z-index:399;box-shadow:0 0 6px 1px rgba(73,228,255,0.8);animation:sparkUp 2.2s ease-out forwards;}
-@keyframes sparkUp{0%{opacity:0.9;transform:translateY(0) scale(1);}100%{opacity:0;transform:translateY(-90px) scale(0.4);}}
-
-/* ============================================================
-   CONTENT BLUR / UNLOCK
-============================================================ */
-#content{transition:filter 1.1s ease;filter:blur(16px);}
-#content.unlocked{filter:blur(0);}
-body:not(.unlocked) #content{pointer-events:none;user-select:none;}
-.locked-badge{
-  position:absolute;top:14px;right:14px;font-family:var(--font-mono);font-size:9.5px;letter-spacing:0.1em;
-  color:var(--text-faint);border:1px solid var(--border);padding:4px 8px;border-radius:6px;display:flex;align-items:center;gap:5px;
-}
-body.unlocked .locked-badge{display:none;}
-
-/* ============================================================
-   HUD TOAST LAYER
-============================================================ */
-#hudToastLayer{position:fixed;top:100px;left:50%;transform:translateX(-50%);z-index:600;display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none;}
-.hud-toast{
-  font-family:var(--font-display);font-weight:700;font-size:19px;letter-spacing:0.12em;
-  color:var(--cyan-2);background:rgba(6,14,24,0.72);border:1px solid var(--border-bright);
-  padding:12px 26px;border-radius:10px;backdrop-filter:blur(10px);
-  opacity:0;transform:translateY(-10px) scale(0.97);transition:all 0.45s cubic-bezier(.2,1.1,.3,1);
-  box-shadow:0 10px 30px -10px rgba(73,228,255,0.5);
-}
-.hud-toast.show{opacity:1;transform:translateY(0) scale(1);}
 
 /* ============================================================
    HERO
@@ -574,30 +480,6 @@ footer{position:relative;z-index:1;padding:50px 0 34px;border-top:1px solid var(
 .footer-status span{display:flex;align-items:center;gap:6px;}
 
 /* ============================================================
-   MODAL (hire me)
-============================================================ */
-.modal-backdrop{
-  position:fixed;inset:0;z-index:700;background:rgba(3,6,10,0.72);backdrop-filter:blur(6px);
-  display:none;align-items:center;justify-content:center;padding:20px;
-}
-.modal-backdrop.open{display:flex;animation:fadeIn 0.25s ease;}
-@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
-.modal{
-  background:var(--glass-strong);border:1px solid var(--border-bright);border-radius:18px;
-  backdrop-filter:blur(26px) saturate(150%);padding:34px 30px;max-width:420px;width:100%;position:relative;
-  animation:modalPop 0.32s cubic-bezier(.2,1.2,.4,1);box-shadow:0 30px 80px -20px rgba(0,0,0,0.6);
-}
-@keyframes modalPop{from{opacity:0;transform:scale(0.94) translateY(10px);}to{opacity:1;transform:scale(1) translateY(0);}}
-.modal-close{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:8px;border:1px solid var(--border);background:none;color:var(--text-faint);cursor:pointer;display:flex;align-items:center;justify-content:center;}
-.modal-close:hover{color:var(--text);border-color:var(--border-bright);}
-.modal-close svg{width:14px;height:14px;}
-.modal .hud-label{margin-bottom:12px;}
-.modal h3{font-size:22px;margin-bottom:6px;}
-.modal-sub{color:var(--text-dim);font-size:14px;margin-bottom:22px;}
-.modal-form .field{margin-bottom:14px;}
-.btn-block{width:100%;justify-content:center;}
-
-/* ============================================================
    COMMAND PALETTE
 ============================================================ */
 .palette-backdrop{
@@ -620,21 +502,11 @@ footer{position:relative;z-index:1;padding:50px 0 34px;border-top:1px solid var(
 </style>
 </head>
 <body>
-<script>
-  try{
-    if(localStorage.getItem('ak_unlocked') === '1'){
-      document.documentElement.classList.add('skip-lock');
-    }
-  }catch(e){}
-</script>
-
 <canvas id="bgCanvas"></canvas>
 <div class="grid-overlay"></div>
 <div class="blob blob-a"></div>
 <div class="blob blob-b"></div>
 <div class="blob blob-c"></div>
-
-<div id="hudToastLayer"></div>
 
 <!-- ============================================================
      NAV
@@ -649,23 +521,23 @@ footer{position:relative;z-index:1;padding:50px 0 34px;border-top:1px solid var(
       </span>
     </a>
     <ul class="nav-links" id="navLinks">
-      <li><a href="#home" data-link><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Home</a></li>
-      <li><a href="#skills" data-link><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Skills</a></li>
-      <li><a href="#projects" data-link><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Projects</a></li>
-      <li><a href="#experience" data-link><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Experience</a></li>
-      <li><a href="#education" data-link><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Education</a></li>
-      <li><a href="#achievements" data-link><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Achievements</a></li>
-      <li><a href="#certifications" data-link><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Certifications</a></li>
-      <li><a href="#opensource" data-link><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Open&nbsp;Source</a></li>
-      <li><a href="#resume" data-link><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Resume</a></li>
-      <li><a href="#contact" data-link><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Contact</a></li>
+      <li><a href="#home" data-link>Home</a></li>
+      <li><a href="#skills" data-link>Skills</a></li>
+      <li><a href="#projects" data-link>Projects</a></li>
+      <li><a href="#experience" data-link>Experience</a></li>
+      <li><a href="#education" data-link>Education</a></li>
+      <li><a href="#achievements" data-link>Achievements</a></li>
+      <li><a href="#certifications" data-link>Certifications</a></li>
+      <li><a href="#opensource" data-link>Open&nbsp;Source</a></li>
+      <li><a href="#resume" data-link>Resume</a></li>
+      <li><a href="#contact" data-link>Contact</a></li>
     </ul>
     <div class="nav-right">
       <button class="icon-btn" id="paletteTrigger" aria-label="Open command palette (Ctrl+K)" title="Command palette — Ctrl+K">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
       </button>
       <button class="nav-hire" id="navHireBtn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
         <span class="hire-label">HIRE ME</span>
       </button>
       <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false">
@@ -688,70 +560,6 @@ footer{position:relative;z-index:1;padding:50px 0 34px;border-top:1px solid var(
   <a href="#contact" data-link>Contact</a>
 </div>
 
-
-<!-- ============================================================
-     LOCK OVERLAY
-============================================================ -->
-<div id="lockOverlay">
-  <div class="lock-frame" id="lockFrame">
-    <div class="ring ring3"></div>
-    <div class="ring ring2"></div>
-    <div class="ring ring1"></div>
-    <div class="lock-core" id="lockCore">
-      <div class="scan-beam"></div>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-    </div>
-  </div>
-  <div class="lock-copy">
-    <div class="lock-eyebrow"><span class="hud-dot pulse"></span>RESUME_DATABASE.SYS — ACCESS RESTRICTED</div>
-    <h1 class="lock-title">HIRE ME TO UNLOCK<br><span>MY FULL POTENTIAL</span></h1>
-    <p class="lock-sub">There's more behind the blur…</p>
-    <button class="btn btn-solid" id="lockHireBtn">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-      HIRE ME
-    </button>
-    <div class="lock-hint">Scroll disabled · Database encrypted · One click to authorize</div>
-  </div>
-</div>
-
-<!-- ============================================================
-     HIRE MODAL
-============================================================ -->
-<div class="modal-backdrop" id="hireModal">
-  <div class="modal">
-    <button class="modal-close" id="modalCloseBtn" aria-label="Close">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg>
-    </button>
-    <div class="hud-label"><span class="hud-dot pulse"></span>AUTHORIZATION REQUIRED</div>
-    <h3>Unlock the resume database</h3>
-    <p class="modal-sub">Tell me a bit about the opportunity — I'll unlock everything the moment it's sent.</p>
-    <form class="modal-form" id="hireForm" novalidate>
-      <div class="field">
-        <label>Name</label>
-        <input type="text" name="name" required data-hire-input data-fs-field>
-        <span class="fs-field-error" data-fs-error="name"></span>
-      </div>
-      <div class="field">
-        <label>Email</label>
-        <input type="email" name="email" required data-hire-input data-fs-field>
-        <span class="fs-field-error" data-fs-error="email"></span>
-      </div>
-      <div class="field">
-        <label>Opportunity</label>
-        <textarea name="message" required placeholder="Role, company, project — a line or two is fine." data-hire-input data-fs-field></textarea>
-        <span class="fs-field-error" data-fs-error="message"></span>
-      </div>
-      <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
-      <input type="hidden" name="_subject" value="New hire inquiry from portfolio site">
-      <button class="btn btn-solid btn-block" id="unlockBtn" type="submit" disabled data-fs-submit-btn>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
-        <span id="unlockBtnText">SEND &amp; UNLOCK MY FULL POTENTIAL</span>
-      </button>
-      <div class="form-note" data-fs-error></div>
-      <div class="form-note" data-fs-success>Message delivered.</div>
-    </form>
-  </div>
-</div>
 
 <!-- ============================================================
      COMMAND PALETTE
@@ -1279,7 +1087,7 @@ footer{position:relative;z-index:1;padding:50px 0 34px;border-top:1px solid var(
 
       <div class="hero-btns" style="margin-bottom:40px;">
         <button class="btn btn-solid" id="contactHireBtn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
           HIRE ME
         </button>
         <a class="btn btn-ghost" href="mailto:anshulkumar.connect@gmail.com" target="_blank" rel="noopener">
@@ -1402,41 +1210,6 @@ footer{position:relative;z-index:1;padding:50px 0 34px;border-top:1px solid var(
   tickClock();
   setInterval(tickClock, 1000);
 
-  /* ---------------- HUD toast queue ---------------- */
-  var toastLayer = document.getElementById('hudToastLayer');
-  function showToast(text, holdMs){
-    var el = document.createElement('div');
-    el.className = 'hud-toast';
-    el.textContent = text;
-    toastLayer.appendChild(el);
-    requestAnimationFrame(function(){ el.classList.add('show'); });
-    setTimeout(function(){
-      el.classList.remove('show');
-      setTimeout(function(){ el.remove(); }, 500);
-    }, holdMs || 1600);
-  }
-
-  /* ---------------- sparks near lock ---------------- */
-  var alreadyUnlocked = false;
-  try{ alreadyUnlocked = localStorage.getItem('ak_unlocked') === '1'; }catch(e){}
-
-  var lockFrame = document.getElementById('lockFrame');
-  var sparkTimer = null;
-  function spawnSpark(){
-    var rect = lockFrame.getBoundingClientRect();
-    var el = document.createElement('div');
-    el.className = 'spark';
-    var angle = Math.random()*Math.PI*2;
-    var radius = 60 + Math.random()*80;
-    el.style.left = (rect.left + rect.width/2 + Math.cos(angle)*radius) + 'px';
-    el.style.top = (rect.top + rect.height/2 + Math.sin(angle)*radius) + 'px';
-    document.body.appendChild(el);
-    setTimeout(function(){ el.remove(); }, 2300);
-  }
-  if(!alreadyUnlocked && !lowPower){
-    sparkTimer = setInterval(spawnSpark, 450);
-  }
-
   /* ---------------- Formspree submission (native fetch, no external CDN dependency) ---------------- */
   function submitToFormspree(form, opts){
     opts = opts || {};
@@ -1509,90 +1282,13 @@ footer{position:relative;z-index:1;padding:50px 0 34px;border-top:1px solid var(
     });
   }
 
-  /* ---------------- lock / modal / unlock ---------------- */
-  var overlay = document.getElementById('lockOverlay');
-  var content = document.getElementById('content');
-  var lockCore = document.getElementById('lockCore');
-  var hireModal = document.getElementById('hireModal');
-  var hireForm = document.getElementById('hireForm');
-  var unlockBtn = document.getElementById('unlockBtn');
-  var unlockBtnText = document.getElementById('unlockBtnText');
-
-  if(alreadyUnlocked){
-    /* returning visitor who already unlocked — restore state instantly, no replay */
-    overlay.classList.add('dissolve');
-    content.classList.add('unlocked');
-    document.body.classList.add('unlocked');
-  }
-
-  function openHireModal(){ hireModal.classList.add('open'); }
-  function closeHireModal(){ hireModal.classList.remove('open'); }
-
-  document.getElementById('lockHireBtn').addEventListener('click', openHireModal);
+  /* ---------------- hire buttons ---------------- */
   document.getElementById('navHireBtn').addEventListener('click', function(){
-    if(document.body.classList.contains('unlocked')){
-      document.getElementById('contact').scrollIntoView({behavior: reduceMotion?'auto':'smooth'});
-    } else {
-      openHireModal();
-    }
+    document.getElementById('contact').scrollIntoView({behavior: reduceMotion?'auto':'smooth'});
   });
   document.getElementById('contactHireBtn').addEventListener('click', function(){
-    if(document.body.classList.contains('unlocked')){
-      showToast('CONNECTION CONFIRMED', 1400);
-      window.location.href = 'mailto:anshulkumar.connect@gmail.com?subject=Opportunity%20for%20Anshul';
-    } else {
-      openHireModal();
-    }
+    window.location.href = 'mailto:anshulkumar.connect@gmail.com?subject=Opportunity%20for%20Anshul';
   });
-  document.getElementById('modalCloseBtn').addEventListener('click', closeHireModal);
-  hireModal.addEventListener('click', function(e){ if(e.target === hireModal) closeHireModal(); });
-
-  function refreshUnlockBtn(){
-    unlockBtn.disabled = !hireForm.checkValidity();
-  }
-  hireForm.querySelectorAll('[data-hire-input]').forEach(function(el){
-    el.addEventListener('input', refreshUnlockBtn);
-  });
-
-  /* Native fetch-based submission handles validation errors, loading
-     state, and the success message — we hook into the lifecycle to run
-     the unlock sequence once the message is confirmed sent. */
-  submitToFormspree(hireForm, {
-    formId: 'xvkoqznr',
-    keepDisabledOnSuccess: true,
-    onSubmit: function(){
-      unlockBtnText.textContent = 'SENDING…';
-    },
-    onSuccess: function(){
-      unlockBtnText.textContent = 'SENT';
-      setTimeout(function(){
-        closeHireModal();
-        runUnlockSequence();
-      }, 900);
-    },
-    onFailure: function(){
-      unlockBtnText.textContent = 'SEND & UNLOCK MY FULL POTENTIAL';
-    },
-    onError: function(){
-      unlockBtnText.textContent = 'SEND & UNLOCK MY FULL POTENTIAL';
-    }
-  });
-
-  function runUnlockSequence(){
-    try{ localStorage.setItem('ak_unlocked', '1'); }catch(e){}
-    lockFrame.classList.add('fast');
-    lockCore.classList.add('breaking');
-    showToast('AUTHORIZATION ACCEPTED', 1300);
-    setTimeout(function(){
-      overlay.classList.add('dissolve');
-      content.classList.add('unlocked');
-      document.body.classList.add('unlocked');
-      clearInterval(sparkTimer);
-      showToast('ACCESS GRANTED', 1400);
-      setTimeout(function(){ showToast('POTENTIAL UNLOCKED', 1800); }, 900);
-      document.getElementById('home').scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth'});
-    }, 700);
-  }
 
   /* ---------------- mobile menu ---------------- */
   var hamburgerBtn = document.getElementById('hamburgerBtn');
@@ -1726,7 +1422,6 @@ footer{position:relative;z-index:1;padding:50px 0 34px;border-top:1px solid var(
   }
 
   function openPalette(){
-    if(!document.body.classList.contains('unlocked')) return;
     paletteBackdrop.classList.add('open');
     paletteInput.value = '';
     renderCommands('');
@@ -1749,7 +1444,7 @@ footer{position:relative;z-index:1;padding:50px 0 34px;border-top:1px solid var(
       e.preventDefault();
       openPalette();
     }
-    if(e.key === 'Escape'){ closePalette(); closeHireModal(); }
+    if(e.key === 'Escape'){ closePalette(); }
   });
 
 })();
