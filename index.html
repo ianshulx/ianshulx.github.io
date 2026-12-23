@@ -528,7 +528,7 @@ footer{position:relative;z-index:1;padding:50px 0 34px;border-top:1px solid var(
       <li><a href="#education" data-link>Education</a></li>
       <li><a href="#achievements" data-link>Achievements</a></li>
       <li><a href="#certifications" data-link>Certifications</a></li>
-      <li><a href="#opensource" data-link>Open&nbsp;Source</a></li>
+
       <li><a href="#resume" data-link>Resume</a></li>
       <li><a href="#contact" data-link>Contact</a></li>
     </ul>
@@ -555,7 +555,6 @@ footer{position:relative;z-index:1;padding:50px 0 34px;border-top:1px solid var(
   <a href="#education" data-link>Education</a>
   <a href="#achievements" data-link>Achievements</a>
   <a href="#certifications" data-link>Certifications</a>
-  <a href="#opensource" data-link>Open Source</a>
   <a href="#resume" data-link>Resume Database</a>
   <a href="#contact" data-link>Contact</a>
 </div>
@@ -688,119 +687,179 @@ footer{position:relative;z-index:1;padding:50px 0 34px;border-top:1px solid var(
   </section>
 
   <!-- PROJECTS -->
-  <section id="projects">
-    <div class="container">
-      <div class="sec-tag"><span class="idx">// 02</span>PROJECT_DATABASE.SYS</div>
-      <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
-        <h2 class="sec-title" style="margin-bottom:0;">Projects</h2>
-        <button id="vibeCodingTrigger" class="chip" style="cursor:pointer;font-family:var(--font-mono);">
-          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-          <span id="vibeCodingTriggerLabel">Unlock Vibe Coding</span>
-        </button>
-      </div>
-      <p class="sec-sub" style="margin-top:14px;">Python projects — from stock market data analysis to Django banking and college administration systems.</p>
+<!-- ============================================================
+     PROJECTS SECTION
+============================================================ -->
+<section id="projects">
+  <div class="container">
+    <div class="sec-tag"><span class="idx">03</span> // DEPLOYED & ARCHIVED SYSTEMS</div>
+    <h2 class="sec-title">Featured Projects</h2>
+    <p class="sec-sub">Production backends, Generative AI workspaces, quantitative analytics pipelines, and full-stack web systems engineered with Python, Django, DRF, and modern data tooling.</p>
 
-      <div class="filter-row">
-        <button class="filter-btn active" data-filter="all">ALL</button>
-        <button class="filter-btn" data-filter="web">WEB</button>
-        <button class="filter-btn" data-filter="backend">BACKEND</button>
-        <button class="filter-btn" data-filter="python">PYTHON</button>
-      </div>
-
-      <div class="project-grid">
-        <div class="project-card glass notch active" data-cat="python">
-          <div class="pc-top">
-            <span class="pc-status">DATA ANALYSIS</span>
-          </div>
-          <h3>Stock Market Trend and Volatility Analysis</h3>
-          <div class="pc-block-label">KEY FEATURES</div>
-          <ul class="pc-features">
-            <li>Pulled historical stock price data through the Yahoo Finance API (yfinance) and processed it with pandas</li>
-            <li>Analyzed volatility, moving averages and correlation between stocks, with matplotlib visualizations</li>
-          </ul>
-          <div class="pc-tech">
-            <span class="chip">Python</span><span class="chip">yfinance</span><span class="chip">pandas</span><span class="chip">matplotlib</span>
-          </div>
-        </div>
-        <div class="project-card glass notch active" data-cat="web backend python">
-          <div class="pc-top">
-            <span class="pc-status">PROJECT</span>
-            <span class="pc-date">Jan 2024 – Mar 2024</span>
-          </div>
-          <h3>Banking Management System</h3>
-          <div class="pc-block-label">KEY FEATURES</div>
-          <ul class="pc-features">
-            <li>Full-stack banking app with account creation, fund transfers, transaction history and customer/admin access levels</li>
-            <li>Secure login and session handling, plus an admin dashboard for account oversight and transaction auditing</li>
-          </ul>
-          <div class="pc-tech">
-            <span class="chip">Python</span><span class="chip">Django</span><span class="chip">MySQL</span><span class="chip">Bootstrap</span>
-          </div>
-        </div>
-        <div class="project-card glass notch active" data-cat="web backend python">
-          <div class="pc-top">
-            <span class="pc-status">PROJECT</span>
-            <span class="pc-date">Aug 2022 – Dec 2022</span>
-          </div>
-          <h3>College Administration Portal</h3>
-          <div class="pc-block-label">KEY FEATURES</div>
-          <ul class="pc-features">
-            <li>Manages student records, fee tracking and document storage for a full academic department</li>
-            <li>Admin dashboard with automated installment reminders, reducing manual fee follow-ups</li>
-          </ul>
-          <div class="pc-tech">
-            <span class="chip">Python</span><span class="chip">Django</span><span class="chip">SQLite</span><span class="chip">Bootstrap</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- HIDDEN: VIBE CODING SECTION -->
-      <div id="vibeCodingSection" style="display:none;margin-top:56px;">
-        <div class="sec-tag"><span class="hud-dot pulse"></span>VIBE_CODING.UNLOCKED</div>
-        <h2 class="sec-title" style="font-size:clamp(24px,3.2vw,32px);">Vibe Coding</h2>
-        <p class="sec-sub">A hidden collection of projects built purely for fun and experimentation.</p>
-        <div class="project-grid">
-          <div class="project-card glass notch active" data-cat="web">
-            <div class="pc-top">
-              <span class="pc-status">VIBE PROJECT</span>
-              <span class="pc-date">Live</span>
-            </div>
-            <h3>Luxury Rickshaw Music Player</h3>
-            <p class="desc">A quirky, luxury-themed music player built as a fun side project.</p>
-            <div class="pc-block-label">LINK</div>
-            <div style="margin-top:16px;">
-              <a class="btn btn-solid" href="https://rickshaw.top/" target="_blank" rel="noopener">Visit rickshaw.top →</a>
-            </div>
-          </div>
-
-          <div class="project-card glass notch active" data-cat="web">
-            <div class="pc-top">
-              <span class="pc-status">VIBE PROJECT</span>
-              <span class="pc-date">In Progress</span>
-            </div>
-            <h3>Editorial Chain</h3>
-            <p class="desc">A platform for maintaining a daily editorial-reading streak — built to make consistent reading a habit.</p>
-            <div class="pc-block-label">TECH STACK</div>
-            <div class="pc-tech" style="padding-top:0;">
-              <span class="chip">Django</span><span class="chip">Python</span>
-            </div>
-          </div>
-
-          <div class="project-card glass notch active" data-cat="web">
-            <div class="pc-top">
-              <span class="pc-status dev">LOADING</span>
-              <span class="pc-date">Coming Soon</span>
-            </div>
-            <h3>Other AI-Based Projects</h3>
-            <p class="desc">More AI-powered experiments and projects are currently in the works.</p>
-            <div style="margin-top:16px;">
-              <button class="btn btn-placeholder" disabled>Loading…</button>
-            </div>
-          </div>
-        </div>
-      </div>
+    <!-- Filter Controls -->
+    <div class="filter-row" role="tablist" aria-label="Filter projects by category">
+      <button class="filter-btn active" data-filter="all" type="button">ALL (6)</button>
+      <button class="filter-btn" data-filter="backend" type="button">BACKEND</button>
+      <button class="filter-btn" data-filter="ai" type="button">GEN AI</button>
+      <button class="filter-btn" data-filter="data" type="button">DATA & QUANT</button>
     </div>
-  </section>
+
+    <!-- Project Cards Grid -->
+    <div class="project-grid">
+
+      <!-- 1. 14 Million Futures -->
+      <article class="project-card glass active" data-category="backend ai data">
+        <div class="pc-top">
+          <span class="pc-status">LIVE</span>
+          <span class="pc-date">DEC 2026</span>
+        </div>
+        <h3>14 Million Futures — Marvel Monte Carlo Simulator</h3>
+        <p class="desc">A full-stack Monte Carlo simulation engine modeling equal 6v6 team battles across customizable iterations with Random Scan and Manual Draft modes, deployed live on Render.</p>
+        <div class="pc-block-label">KEY FEATURES</div>
+        <ul class="pc-features">
+          <li>Live REST APIs (<code>/api/roster/</code>, <code>/api/simulate/random/</code>, <code>/api/simulate/custom/</code>, <code>/api/analytics/</code>) for dynamic team simulation.</li>
+          <li>Time Stone dark HUD with real-time roster search, unit stat breakdowns, and one-click view switching.</li>
+          <li>Live Multiverse Analytics tab rendering Location × Preparation heatmaps, hero synergy duos, villain threat/chaos indices, and closest-call upset tracking.</li>
+          <li>Automated Render deployment pipeline with Gunicorn, WhiteNoise, migrations, static collection, and CSV roster seeding.</li>
+        </ul>
+        <div class="pc-tech">
+          <span class="chip">Python</span>
+          <span class="chip">Django</span>
+          <span class="chip">DRF</span>
+          <span class="chip">Pandas</span>
+          <span class="chip">NumPy</span>
+          <span class="chip">Matplotlib</span>
+          <span class="chip">Tailwind CSS</span>
+          <span class="chip">Render</span>
+        </div>
+        <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn btn-solid" href="https://one4-million-futures.onrender.com/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+        </div>
+      </article>
+
+      <!-- 2. WorkFlowAI -->
+      <article class="project-card glass active" data-category="backend ai">
+        <div class="pc-top">
+          <span class="pc-status dev">READY TO DEPLOY</span>
+          <span class="pc-date">DEC 2026</span>
+        </div>
+        <h3>WorkFlowAI — Multi-Tenant Task & AI Workspace</h3>
+        <p class="desc">A B2B SaaS backend where organizations manage workspaces, projects, and tasks with strict multi-tenant data isolation, role-based access control (RBAC), and a Gemini RAG assistant.</p>
+        <div class="pc-block-label">KEY FEATURES</div>
+        <ul class="pc-features">
+          <li>Custom User model, JWT authentication, custom object permissions, API rate throttling, and N+1 query optimization (<code>select_related</code>).</li>
+          <li>Async background processing and caching powered by Celery workers, Django Signals, and Redis.</li>
+          <li>Gemini AI Workspace Assistant backed by RAG pipelines with retry/fallback logic.</li>
+          <li>Full Docker & Docker Compose containerization with automated <code>pytest-django</code> test coverage.</li>
+        </ul>
+        <div class="pc-tech">
+          <span class="chip">Python</span>
+          <span class="chip">Django</span>
+          <span class="chip">DRF</span>
+          <span class="chip">PostgreSQL</span>
+          <span class="chip">Redis</span>
+          <span class="chip">Celery</span>
+          <span class="chip">Docker</span>
+          <span class="chip">Gemini API</span>
+        </div>
+      </article>
+
+      <!-- 3. MarketPulse AI -->
+      <article class="project-card glass active" data-category="backend ai data">
+        <div class="pc-top">
+          <span class="pc-status dev">LOCAL COMPLETE</span>
+          <span class="pc-date">DEC 2026</span>
+        </div>
+        <h3>MarketPulse AI — Quantitative Stock & GenAI Platform</h3>
+        <p class="desc">An automated financial ETL and quantitative analytics platform that pulls historical stock data, computes risk metrics, and answers stakeholder questions via grounded AI.</p>
+        <div class="pc-block-label">KEY FEATURES</div>
+        <ul class="pc-features">
+          <li>Automated Yahoo Finance ETL pipeline (<code>StockETLPipeline</code>) with PostgreSQL storage.</li>
+          <li>SQL window functions for rolling averages and top volatile days, plus SMA/EMA/RSI, Sharpe ratio, max drawdown, Beta, and correlation matrices.</li>
+          <li>Multi-sheet Excel (<code>.xlsx</code>) and CSV report exports with Matplotlib visualizations.</li>
+          <li>REST API layer powered by DRF serving KPIs, charts, file downloads, and structured Gemini AI analysis.</li>
+        </ul>
+        <div class="pc-tech">
+          <span class="chip">Python</span>
+          <span class="chip">Django</span>
+          <span class="chip">DRF</span>
+          <span class="chip">PostgreSQL</span>
+          <span class="chip">Pandas</span>
+          <span class="chip">NumPy</span>
+          <span class="chip">yfinance</span>
+          <span class="chip">Gemini API</span>
+        </div>
+      </article>
+
+      <!-- 4. Banking Management System -->
+      <article class="project-card glass active" data-category="backend">
+        <div class="pc-top">
+          <span class="pc-status">COMPLETED</span>
+          <span class="pc-date">JAN – MAR 2024</span>
+        </div>
+        <h3>Banking Management System</h3>
+        <p class="desc">Full-stack banking application supporting account management, secure fund transfers, transaction history, and role-based customer/admin access.</p>
+        <div class="pc-block-label">KEY FEATURES</div>
+        <ul class="pc-features">
+          <li>Account creation, fund transfers, and complete transaction history tracking.</li>
+          <li>Secure login and session handling with separate customer and admin access levels.</li>
+          <li>Admin auditing dashboard for account oversight and transaction auditing.</li>
+        </ul>
+        <div class="pc-tech">
+          <span class="chip">Python</span>
+          <span class="chip">Django</span>
+          <span class="chip">MySQL</span>
+          <span class="chip">Bootstrap</span>
+        </div>
+      </article>
+
+      <!-- 5. College Administration Portal & Student ERP -->
+      <article class="project-card glass active" data-category="backend">
+        <div class="pc-top">
+          <span class="pc-status">COMPLETED</span>
+          <span class="pc-date">AUG – DEC 2022</span>
+        </div>
+        <h3>College Administration Portal & Student ERP</h3>
+        <p class="desc">Education-oriented academic department portal and student ERP built for managing student records, educational administration, and fee workflows.</p>
+        <div class="pc-block-label">KEY FEATURES</div>
+        <ul class="pc-features">
+          <li>Student record management and academic administration backend built with Python, Django, and SQL.</li>
+          <li>Fee tracking, document storage, and automated installment reminders reducing manual follow-ups.</li>
+        </ul>
+        <div class="pc-tech">
+          <span class="chip">Python</span>
+          <span class="chip">Django</span>
+          <span class="chip">SQL</span>
+          <span class="chip">SQLite</span>
+          <span class="chip">Bootstrap</span>
+        </div>
+      </article>
+
+      <!-- 6. Stock Market Trend & Volatility Analysis -->
+      <article class="project-card glass active" data-category="data">
+        <div class="pc-top">
+          <span class="pc-status">COMPLETED</span>
+          <span class="pc-date">FOUNDATION</span>
+        </div>
+        <h3>Stock Market Trend & Volatility Analysis</h3>
+        <p class="desc">Earlier quantitative foundation project (precursor to MarketPulse AI) analyzing historical market volatility, moving averages, and cross-stock correlations.</p>
+        <div class="pc-block-label">KEY FEATURES</div>
+        <ul class="pc-features">
+          <li>Historical stock price ingestion through the Yahoo Finance API (<code>yfinance</code>) processed with Pandas.</li>
+          <li>Volatility, moving average, and cross-stock correlation visualizations built with Matplotlib.</li>
+        </ul>
+        <div class="pc-tech">
+          <span class="chip">Python</span>
+          <span class="chip">yfinance</span>
+          <span class="chip">Pandas</span>
+          <span class="chip">Matplotlib</span>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
 
   <!-- EXPERIENCE -->
   <section id="experience">
@@ -1446,7 +1505,22 @@ footer{position:relative;z-index:1;padding:50px 0 34px;border-top:1px solid var(
     if(e.key === 'Escape'){ closePalette(); }
   });
 
+
 })();
+
+  document.querySelectorAll('.filter-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      document.querySelectorAll('.project-card').forEach((card) => {
+        const categories = (card.dataset.category || '').split(' ');
+        card.classList.toggle('active', filter === 'all' || categories.includes(filter));
+      });
+    });
+  });
+
+
 </script>
 </body>
 </html>
